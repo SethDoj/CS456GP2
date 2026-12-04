@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>My profile</h1>
+<% if (message) { %><p class="alert ok"><%= message %></p><% } %>
+
+<dl class="card details">
+  <dt>Username</dt><dd><%= profile.username %></dd>
+  <dt>Role</dt><dd><span class="role role-<%= profile.role %>"><%= profile.role %></span></dd>
+</dl>
+
+<h2>My active sessions</h2>
+<table>
+  <thead><tr><th>Session</th><th>Started</th><th>Last seen</th><th>Expires</th><th>IP</th><th>Browser</th></tr></thead>
+  <tbody>
+  <% sessions.forEach(function (s) { %>
+    <tr>
+      <td><code><%= s.id %></code><% if (s.id === currentId) { %> <span class="tag">this one</span><% } %></td>
+      <td><%= fmtTime(s.created_at) %></td>
+      <td><%= fmtTime(s.last_seen_at) %></td>
+      <td><%= fmtTime(s.expires_at) %></td>
+      <td><%= s.ip || '—' %></td>
+      <td class="ua"><%= s.user_agent || '—' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<form method="post" action="/profile/sessions/revoke-others" class="inline">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit">Sign out all my other sessions</button>
+</form>
+<%- include('partials/footer') %>

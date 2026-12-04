@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<h1>Inventory Tracker</h1>
+<p>A mock multi-user inventory app. Each user manages their own stock records; administrators can see and manage everything.</p>
+
+<div class="stats">
+  <div><strong><%= stats.items %></strong><span>items tracked</span></div>
+  <div><strong><%= stats.units %></strong><span>units in stock</span></div>
+</div>
+
+<% if (user) { %>
+  <p>You're logged in as <strong><%= user.username %></strong>. <a href="/items">Go to your inventory →</a></p>
+<% } else { %>
+  <p>You're browsing as an anonymous visitor. <a href="/login">Log in</a> to see and manage inventory records.</p>
+<% } %>
+<%- include('partials/footer') %>

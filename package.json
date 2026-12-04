@@ -1,25 +1,25 @@
 {
-    
-"dependencies": {
-    
-    
-"express": "^5.3.0"
-    
-},
-    
-"devDependencies": {
-    
-    
-"@types/express": "^5.0.6",
-    
-    
-"@types/node": "^26.6.11",
-    
-    
-"tsx": "^4.23.15",
-    
-    
-"typescript": "^7.0.2"
-    
-}
+  "name": "inventory-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mock inventory tracker demonstrating server-side session management with role-based authorization.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.ts",
+    "reset-db": "node --disable-warning=ExperimentalWarning src/db.ts --reset",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.8.0"
+  }
 }

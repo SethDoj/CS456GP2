@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Inventory Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">Inventory Tracker</a>
+  <nav>
+    <% if (user) { %>
+      <a href="/items">My inventory</a>
+      <a href="/profile">Profile</a>
+      <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+      <span class="whoami"><%= user.username %> <span class="role role-<%= user.role %>"><%= user.role %></span></span>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="link">Log out</button>
+      </form>
+    <% } else { %>
+      <span class="whoami">Anonymous visitor</span>
+      <a href="/login">Log in</a>
+    <% } %>
+  </nav>
+</header>
+<main>
