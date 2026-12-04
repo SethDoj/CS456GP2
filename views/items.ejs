@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>My inventory</h1>
+<% if (error) { %><p class="alert error"><%= error %></p><% } %>
+
+<% if (items.length === 0) { %>
+  <p>You have no items yet.</p>
+<% } else { %>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th class="num">Qty</th><th></th></tr></thead>
+  <tbody>
+  <% items.forEach(function (item) { %>
+    <tr>
+      <td><%= item.id %></td>
+      <td><%= item.name %></td>
+      <td class="num"><%= item.quantity %></td>
+      <td><a href="/items/<%= item.id %>">View / edit</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+
+<h2>Add an item</h2>
+<form method="post" action="/items" class="card form grid">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Name <input name="name" maxlength="100" required></label>
+  <label>Quantity <input name="quantity" type="number" min="0" max="9999999" value="0" required></label>
+  <button type="submit">Add item</button>
+</form>
+<%- include('partials/footer') %>

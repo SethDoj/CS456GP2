@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<p><a href="<%= user.role === 'admin' && item.owner_id !== user.id ? '/admin' : '/items' %>">← Back</a></p>
+<h1><%= item.name %></h1>
+<% if (item.owner_id !== user.id) { %>
+  <p class="alert warn">Admin view: this item belongs to <strong><%= item.owner_username %></strong>.</p>
+<% } %>
+<% if (error) { %><p class="alert error"><%= error %></p><% } %>
+
+<dl class="card details">
+  <dt>ID</dt><dd><%= item.id %></dd>
+  <dt>Owner</dt><dd><%= item.owner_username %></dd>
+  <dt>Quantity</dt><dd><%= item.quantity %></dd>
+  <dt>Last updated</dt><dd><%= fmtTime(item.updated_at) %></dd>
+</dl>
+
+<h2>Edit</h2>
+<form method="post" action="/items/<%= item.id %>/update" class="card form grid">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Name <input name="name" value="<%= item.name %>" maxlength="100" required></label>
+  <label>Quantity <input name="quantity" type="number" min="0" max="9999999" value="<%= item.quantity %>" required></label>
+  <button type="submit">Save changes</button>
+</form>
+
+<h2>Delete</h2>
+<form method="post" action="/items/<%= item.id %>/delete" class="inline">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit" class="danger">Delete this item</button>
+</form>
+<%- include('partials/footer') %>

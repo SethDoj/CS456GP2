@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<h1>Administration</h1>
+<% if (message) { %><p class="alert ok"><%= message %></p><% } %>
+
+<h2>Users</h2>
+<table>
+  <thead><tr><th>ID</th><th>Username</th><th>Role</th><th class="num">Items</th><th></th></tr></thead>
+  <tbody>
+  <% users.forEach(function (u) { %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><%= u.username %></td>
+      <td><span class="role role-<%= u.role %>"><%= u.role %></span></td>
+      <td class="num"><%= u.item_count %></td>
+      <td>
+        <form method="post" action="/admin/users/<%= u.id %>/revoke-sessions" class="inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="small">Revoke sessions</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>All items</h2>
+<table>
+  <thead><tr><th>ID</th><th>Owner</th><th>Name</th><th class="num">Qty</th><th></th><th></th></tr></thead>
+  <tbody>
+  <% items.forEach(function (item) { %>
+    <tr>
+      <td><%= item.id %></td>
+      <td><%= item.owner_username %></td>
+      <td><%= item.name %></td>
+      <td class="num"><%= item.quantity %></td>
+      <td><a href="/items/<%= item.id %>">View / edit</a></td>
+      <td>
+        <form method="post" action="/items/<%= item.id %>/delete" class="inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="small danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>Active sessions (server-side store)</h2>
+<table>
+  <thead><tr><th>Session</th><th>User</th><th>Started</th><th>Last seen</th><th>Expires</th><th>IP</th></tr></thead>
+  <tbody>
+  <% sessions.forEach(function (s) { %>
+    <tr>
+      <td><code><%= s.id %></code></td>
+      <td><%= s.username %></td>
+      <td><%= fmtTime(s.created_at) %></td>
+      <td><%= fmtTime(s.last_seen_at) %></td>
+      <td><%= fmtTime(s.expires_at) %></td>
+      <td><%= s.ip || '—' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<p class="hint">Session IDs shown are the first 12 characters of the SHA-256 hash of the token. Raw tokens are never stored.</p>
+<%- include('partials/footer') %>
